@@ -7,7 +7,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   description="Master binary, octal, decimal, and hexadecimal representations. Understand positional weights, repeated division, byte nibbles, and BigInt precision beyond 64-bit floats."
   currentRoute="/guides/number-systems/"
 >
-  <main class="guide-page">
+  <div class="guide-page">
     <div class="guide-header">
       <div class="badge-row">
         <span class="guide-badge">Computer Architecture</span>
@@ -50,7 +50,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
               <span class="radix-prefix">0o</span>
             </div>
             <p class="radix-symbols">Digits: <code>0-7</code></p>
-            <p class="radix-desc">Groups 3 bits into a single digit (\(2^3 = 8\)). Historically used in PDP minicomputers and modern POSIX UNIX file permissions (e.g. <code>chmod 755</code>).</p>
+            <p class="radix-desc">Groups 3 bits into a single digit (<code>2<sup>3</sup> = 8</code>). Historically used in PDP minicomputers and modern POSIX UNIX file permissions (e.g. <code>chmod 755</code>).</p>
           </div>
 
           <div class="radix-card">
@@ -101,7 +101,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <section class="guide-section">
         <h2 class="section-title">3. Decimal to Base-R: Repeated Division Algorithm</h2>
         <p class="text-secondary">
-          To convert a decimal integer to any base \(R\), divide repeatedly by \(R\), recording the remainder at each step. The remainders read in reverse order (from bottom to top) yield the target digits.
+          To convert a decimal integer to any base <em>R</em>, divide repeatedly by <em>R</em>, recording the remainder at each step. The remainders read in reverse order (from bottom to top) yield the target digits.
         </p>
 
         <div class="division-example">
@@ -124,7 +124,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <section class="guide-section">
         <h2 class="section-title">4. Bits, Nibbles, and Hex Alignment</h2>
         <p class="text-secondary">
-          Because \(16 = 2^4\), exactly 4 bits can express any value from 0 to 15 (a <strong>nibble</strong>). One standard 8-bit byte consists of two nibbles, represented cleanly by two hex digits:
+          Because <code>16 = 2<sup>4</sup></code>, exactly 4 bits can express any value from 0 to 15 (a <strong>nibble</strong>). One standard 8-bit byte consists of two nibbles, represented cleanly by two hex digits:
         </p>
 
         <div class="byte-diagram">
@@ -156,11 +156,11 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
           <code>Number.MAX_SAFE_INTEGER = 2^53 - 1 = 9,007,199,254,740,991</code>
         </div>
         <p class="text-secondary">
-          Any integer larger than \(2^{53} - 1\) suffers silent rounding errors (e.g. <code>9007199254740992 + 1 === 9007199254740992</code>). To support cryptographic keys (256-bit, 512-bit) and large memory offsets, our platform's <a href="/tools/number-base-converter/">Number Base Converter</a> leverages native <code>BigInt</code> for arbitrary precision arithmetic with zero numeric degradation.
+          Any integer larger than <code>2<sup>53</sup> - 1</code> suffers silent rounding errors (e.g. <code>9007199254740992 + 1 === 9007199254740992</code>). To support cryptographic keys (256-bit, 512-bit) and large memory offsets, our platform's <a href="/tools/number-base-converter/">Number Base Converter</a> leverages native <code>BigInt</code> for arbitrary precision arithmetic with zero numeric degradation.
         </p>
       </section>
     </div>
-  </main>
+  </div>
 </BaseLayout>
 
 <style>

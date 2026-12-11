@@ -7,7 +7,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   description="Master Breadth-First Search and Depth-First Search graph traversal algorithms. Understand FIFO queue vs LIFO stack mechanics, cycle detection, and unweighted shortest paths."
   currentRoute="/guides/bfs-dfs/"
 >
-  <main class="guide-page">
+  <div class="guide-page">
     <div class="guide-header">
       <div class="badge-row">
         <span class="guide-badge">Graph Theory</span>
@@ -31,7 +31,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <section class="guide-section">
         <h2 class="section-title">1. Graph Representation: Adjacency List</h2>
         <p class="text-secondary">
-          A graph \(G = (V, E)\) consists of a set of vertices (nodes) \(V\) and a set of edges \(E\) connecting pairs of vertices. In memory and code, an <strong>Adjacency List</strong> is the standard representation for sparse graphs: each vertex maps to an array of its immediate neighbors.
+          A graph <code>G = (V, E)</code> consists of a set of vertices (nodes) <code>V</code> and a set of edges <code>E</code> connecting pairs of vertices. In memory and code, an <strong>Adjacency List</strong> is the standard representation for sparse graphs: each vertex maps to an array of its immediate neighbors.
         </p>
 
         <div class="code-card">
@@ -78,13 +78,13 @@ const graph: AdjacencyList = new Map([
               </tr>
               <tr>
                 <td><strong>Time Complexity</strong></td>
-                <td>\(O(V + E)\)</td>
-                <td>\(O(V + E)\)</td>
+                <td><code>O(V + E)</code></td>
+                <td><code>O(V + E)</code></td>
               </tr>
               <tr>
                 <td><strong>Auxiliary Space</strong></td>
-                <td>\(O(V)\) &mdash; proportional to tree width</td>
-                <td>\(O(V)\) &mdash; proportional to tree height / depth</td>
+                <td><code>O(V)</code> &mdash; proportional to tree width</td>
+                <td><code>O(V)</code> &mdash; proportional to tree height / depth</td>
               </tr>
               <tr>
                 <td><strong>Shortest Path Guarantee</strong></td>
@@ -176,21 +176,21 @@ const graph: AdjacencyList = new Map([
           <div class="pitfall-card">
             <h3 class="pitfall-title">1. The Infinite Loop (Cycle Pitfall)</h3>
             <p>
-              In graphs with cycles (e.g. \(A \leftrightarrow B\)), traversing without a <code>visited</code> set leads to unbounded queue expansion or call stack overflow. In BFS, mark nodes as visited <strong>when enqueuing</strong>, not when dequeuing, to prevent adding duplicate nodes to the queue.
+              In graphs with cycles (e.g. <code>A &harr; B</code>), traversing without a <code>visited</code> set leads to unbounded queue expansion or call stack overflow. In BFS, mark nodes as visited <strong>when enqueuing</strong>, not when dequeuing, to prevent adding duplicate nodes to the queue.
             </p>
           </div>
 
           <div class="pitfall-card">
             <h3 class="pitfall-title">2. Disconnected Components</h3>
             <p>
-              A single BFS or DFS traversal starting at vertex \(S\) only visits vertices reachable from \(S\). If the graph has multiple disconnected clusters, an outer loop over all vertices in \(V\) is required to launch traversals for unvisited nodes.
+              A single BFS or DFS traversal starting at vertex <code>S</code> only visits vertices reachable from <code>S</code>. If the graph has multiple disconnected clusters, an outer loop over all vertices in <code>V</code> is required to launch traversals for unvisited nodes.
             </p>
           </div>
 
           <div class="pitfall-card">
             <h3 class="pitfall-title">3. JavaScript Array shift() Performance</h3>
             <p>
-              In JavaScript, <code>array.shift()</code> runs in \(O(N)\) time because every remaining element must be shifted in memory. For industrial implementations with \(> 10^5\) nodes, always use an indexed head pointer or a doubly linked list queue.
+              In JavaScript, <code>array.shift()</code> runs in <code>O(N)</code> time because every remaining element must be shifted in memory. For industrial implementations with <code>&gt; 10<sup>5</sup></code> nodes, always use an indexed head pointer or a doubly linked list queue.
             </p>
           </div>
         </div>
@@ -200,11 +200,11 @@ const graph: AdjacencyList = new Map([
       <section class="guide-section">
         <h2 class="section-title">5. Why BFS Finds the Shortest Path in Unweighted Graphs</h2>
         <p class="text-secondary">
-          Because BFS explores vertices along uniform concentric frontiers (distance \(d=0\), then \(d=1\), then \(d=2\)), the first time a target vertex is reached, the path taken must have the minimum possible number of edges. DFS, on the other hand, dives deep along the first branch it encounters, often discovering a path of length 6 when a direct edge of length 1 was available.
+          Because BFS explores vertices along uniform concentric frontiers (distance <code>d = 0</code>, then <code>d = 1</code>, then <code>d = 2</code>), the first time a target vertex is reached, the path taken must have the minimum possible number of edges. DFS, on the other hand, dives deep along the first branch it encounters, often discovering a path of length 6 when a direct edge of length 1 was available.
         </p>
       </section>
     </div>
-  </main>
+  </div>
 </BaseLayout>
 
 <style>

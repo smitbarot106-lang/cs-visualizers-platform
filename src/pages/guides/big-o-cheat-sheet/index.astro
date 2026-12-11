@@ -30,7 +30,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       </div>
       <h1 class="article-title">Big-O Complexity Cheat Sheet</h1>
       <p class="article-lead">
-        Asymptotic analysis describes how the runtime and memory requirements of an algorithm scale as the input size ($n$) grows toward infinity.
+        Asymptotic analysis describes how the runtime and memory requirements of an algorithm scale as the input size (<code>n</code>) grows toward infinity.
       </p>
     </header>
 
@@ -55,7 +55,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
             <tr>
               <th scope="col">Notation</th>
               <th scope="col">Name</th>
-              <th scope="col">Growth Rate ($n = 1,024$)</th>
+              <th scope="col">Growth Rate (<code>n = 1,024</code>)</th>
               <th scope="col">Typical Algorithms</th>
             </tr>
           </thead>
@@ -172,14 +172,14 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <div class="advice-card">
           <h3 class="advice-title">When to Use Binary Search</h3>
           <p class="advice-desc">
-            Use whenever the search domain is sorted or monotonically increasing. Even when search data is not in an array (e.g. searching answers in a numeric range $[1 \dots 10^9]$), binary search can find the optimum in under 30 comparisons.
+            Use whenever the search domain is sorted or monotonically increasing. Even when search data is not in an array (e.g. searching answers in a numeric range <code>[1 &hellip; 10<sup>9</sup>]</code>), binary search can find the optimum in under 30 comparisons.
           </p>
         </div>
 
         <div class="advice-card">
           <h3 class="advice-title">Why Insertion Sort Still Matters</h3>
           <p class="advice-desc">
-            On small sequences ($n \le 16$) or nearly-sorted data, Insertion Sort has almost zero overhead, low cache miss rates, and runs in $O(n)$ time. Modern production sorts (Timsort in Python/Java, Introsort in C++) use Insertion Sort as their base case.
+            On small sequences (<code>n &le; 16</code>) or nearly-sorted data, Insertion Sort has almost zero overhead, low cache miss rates, and runs in <code>O(n)</code> time. Modern production sorts (Timsort in Python/Java, Introsort in C++) use Insertion Sort as their base case.
           </p>
         </div>
 

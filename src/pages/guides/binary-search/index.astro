@@ -47,14 +47,14 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     <section class="guide-section">
       <h2 class="section-title">1. The Divide-and-Conquer Principle</h2>
       <p class="guide-text">
-        In linear search, an algorithm examines every item sequentially from index 0 to $n - 1$, taking up to $n$ comparisons in the worst case. 
+        In linear search, an algorithm examines every item sequentially from index 0 to <code>n - 1</code>, taking up to <code>n</code> comparisons in the worst case. 
         If the data is sorted, we can do dramatically better by inspecting the <strong>middle element</strong>:
       </p>
 
       <ul class="guide-bullets">
         <li>If <code>array[mid] == target</code>: The target is found; terminate immediately.</li>
-        <li>If <code>array[mid] &lt; target</code>: Because the array is sorted, the target cannot exist in the left half. Discard indices $[0 \dots mid]$ and search $[mid + 1 \dots high]$.</li>
-        <li>If <code>array[mid] &gt; target</code>: The target cannot exist in the right half. Discard indices $[mid \dots high]$ and search $[low \dots mid - 1]$.</li>
+        <li>If <code>array[mid] &lt; target</code>: Because the array is sorted, the target cannot exist in the left half. Discard indices <code>[0 &hellip; mid]</code> and search <code>[mid + 1 &hellip; high]</code>.</li>
+        <li>If <code>array[mid] &gt; target</code>: The target cannot exist in the right half. Discard indices <code>[mid &hellip; high]</code> and search <code>[low &hellip; mid - 1]</code>.</li>
       </ul>
     </section>
 
@@ -63,7 +63,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <h2 class="section-title">2. Why We Calculate Mid as low + floor((high - low) / 2)</h2>
       <p class="guide-text">
         Many textbooks write the midpoint calculation as <code>(low + high) / 2</code>. While algebraically equivalent, in systems with 32-bit signed integers, 
-        adding <code>low + high</code> will overflow to negative numbers when their sum exceeds $2^{31} - 1 = 2,147,483,647$.
+        adding <code>low + high</code> will overflow to negative numbers when their sum exceeds <code>2<sup>31</sup> - 1 = 2,147,483,647</code>.
       </p>
 
       <div class="code-comparison-box">
@@ -99,7 +99,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <div class="pitfall-card">
           <h3 class="pitfall-title">3. Running on Unsorted Arrays</h3>
           <p class="pitfall-desc">
-            If the array is unsorted, the elimination assumption is false and binary search will return incorrect "not found" results. Sorting first takes $O(n \log n)$, which is only worthwhile if searching multiple times.
+            If the array is unsorted, the elimination assumption is false and binary search will return incorrect "not found" results. Sorting first takes <code>O(n log n)</code>, which is only worthwhile if searching multiple times.
           </p>
         </div>
       </div>
@@ -126,7 +126,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
             <tr>
               <td><strong>Average Case</strong></td>
               <td><code>O(log n)</code></td>
-              <td>Interval halves each step; on $n = 1,000,000$, $\approx 20$ comparisons.</td>
+              <td>Interval halves each step; on <code>n = 1,000,000</code>, &approx; 20 comparisons.</td>
             </tr>
             <tr>
               <td><strong>Worst Case</strong></td>

@@ -138,7 +138,7 @@ const SEARCH_ITEMS = [
           );
         })}
       </ul>
-      <div id="search-empty-state" class="search-empty-state" style="display: none;">
+      <div id="search-empty-state" class="search-empty-state" hidden>
         <div class="empty-glyph" aria-hidden="true">[ ∅ ]</div>
         <p class="empty-title">No matching visualizers or tools found.</p>
         <span class="empty-hint">Try searching for "binary", "sort", "json", "graph", or "base"</span>
@@ -245,7 +245,7 @@ const SEARCH_ITEMS = [
       });
 
       if (emptyState) {
-        emptyState.style.display = matchCount === 0 ? 'block' : 'none';
+        emptyState.hidden = matchCount !== 0;
       }
 
       updateSelection(0);
@@ -286,6 +286,9 @@ const SEARCH_ITEMS = [
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         updateSelection(selectedIdx - 1);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
       } else if (e.key === 'Enter') {
         const visible = getVisibleItems();
         if (selectedIdx >= 0 && selectedIdx < visible.length) {

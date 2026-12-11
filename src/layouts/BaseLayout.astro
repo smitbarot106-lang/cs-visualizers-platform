@@ -27,6 +27,7 @@ const {
 const pageTitle = title
   ? `${title} | CS Visualizers Platform`
   : 'CS Visualizers Platform — Interactive Algorithms & Privacy-First DevTools';
+const canonicalUrl = new URL(currentRoute, Astro.site || 'https://cs-visualizers-platform.smitbarot106.workers.dev').toString();
 ---
 
 <!doctype html>
@@ -38,6 +39,7 @@ const pageTitle = title
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph Metadata -->
     <meta property="og:title" content={pageTitle} />
@@ -68,6 +70,14 @@ const pageTitle = title
       <MobileDrawer currentRoute={currentRoute} />
       <SearchModal />
     </div>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      is:inline
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "2a279395cd854aa487b5ea97a076d9d1"}'
+    ></script>
+    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>
 
@@ -81,6 +91,10 @@ const pageTitle = title
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+  }
+
+  [hidden] {
+    display: none !important;
   }
 
   html {

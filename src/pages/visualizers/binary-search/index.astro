@@ -75,15 +75,15 @@ import { BINARY_SEARCH_PSEUDOCODE } from '../../../core/algorithms/binary-search
 
         <div class="input-actions">
           <button type="button" id="apply-btn" class="btn-apply">Apply & Reset</button>
-          <button type="button" id="sort-fix-btn" class="btn-sort-fix" style="display: none;">Sort Array</button>
+          <button type="button" id="sort-fix-btn" class="btn-sort-fix" hidden>Sort Array</button>
         </div>
       </div>
 
-      <div id="validation-error" class="validation-error" role="alert" style="display: none;"></div>
+      <div id="validation-error" class="validation-error" role="alert" hidden></div>
     </section>
 
     <!-- 4. Main Interactive Lab Bench -->
-    <main class="lab-bench-grid">
+    <div class="lab-bench-grid">
       <!-- Left Column: Visual Stage & Playback -->
       <div class="primary-col">
         <!-- Visualizer Stage -->
@@ -238,7 +238,7 @@ import { BINARY_SEARCH_PSEUDOCODE } from '../../../core/algorithms/binary-search
           </ul>
         </section>
       </aside>
-    </main>
+    </div>
 
     <!-- 5. Educational In-Depth Guide Section -->
     <article class="educational-section">
@@ -264,7 +264,7 @@ import { BINARY_SEARCH_PSEUDOCODE } from '../../../core/algorithms/binary-search
         <div class="edu-card">
           <h3 class="edu-card-title">2. Preventing Integer Overflow</h3>
           <p class="edu-text">
-            In languages with fixed-width integers (like C, Java, or Rust), computing <code>(low + high) / 2</code> can overflow if their sum exceeds $2^{31} - 1$. 
+            In languages with fixed-width integers (like C, Java, or Rust), computing <code>(low + high) / 2</code> can overflow if their sum exceeds <code>2<sup>31</sup> - 1</code>. 
             The industry standard formula <code>low + Math.floor((high - low) / 2)</code> prevents overflow while yielding the exact same index.
           </p>
         </div>
@@ -337,19 +337,19 @@ import { BINARY_SEARCH_PSEUDOCODE } from '../../../core/algorithms/binary-search
 
   function clearError() {
     if (validationError) {
-      validationError.style.display = 'none';
+      validationError.hidden = true;
       validationError.textContent = '';
     }
-    if (sortFixBtn) sortFixBtn.style.display = 'none';
+    if (sortFixBtn) sortFixBtn.hidden = true;
   }
 
   function showError(msg: string, showSortFix: boolean = false) {
     if (validationError) {
       validationError.textContent = msg;
-      validationError.style.display = 'block';
+      validationError.hidden = false;
     }
     if (sortFixBtn) {
-      sortFixBtn.style.display = showSortFix ? 'inline-flex' : 'none';
+      sortFixBtn.hidden = !showSortFix;
     }
   }
 
@@ -384,18 +384,33 @@ import { BINARY_SEARCH_PSEUDOCODE } from '../../../core/algorithms/binary-search
 
     // Play/Pause icon & label
     if (playPauseLabel && playPauseIcon) {
+      playPauseLabel.textContent = state.isPlaying ? 'Pause' : 'Play';
+      playPauseIcon.textContent = '';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', '20');
+      svg.setAttribute('height', '20');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'currentColor');
       if (state.isPlaying) {
-        playPauseLabel.textContent = 'Pause';
-        playPauseIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`;
+        [6, 14].forEach(x => {
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', String(x));
+          rect.setAttribute('y', '4');
+          rect.setAttribute('width', '4');
+          rect.setAttribute('height', '16');
+          svg.appendChild(rect);
+        });
       } else {
-        playPauseLabel.textContent = 'Play';
-        playPauseIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`;
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', '5 3 19 12 5 21 5 3');
+        svg.appendChild(poly);
       }
+      playPauseIcon.appendChild(svg);
     }
 
     // Render Array Elements
     if (arrayElementsContainer) {
-      arrayElementsContainer.innerHTML = '';
+      arrayElementsContainer.textContent = '';
       s.array.forEach((val, idx) => {
         const elBox = document.createElement('div');
         const isMid = idx === s.mid;
@@ -412,29 +427,37 @@ import { BINARY_SEARCH_PSEUDOCODE } from '../../../core/algorithms/binary-search
         if (isEliminated && !isFound) classNames += ' eliminated';
 
         elBox.className = classNames;
-        elBox.innerHTML = `
-          <div class="element-box">
-            <span class="element-val font-mono">${val}</span>
-          </div>
-          <span class="element-idx font-mono">${idx}</span>
-        `;
+        const innerBox = document.createElement('div');
+        innerBox.className = 'element-box';
+        const valSpan = document.createElement('span');
+        valSpan.className = 'element-val font-mono';
+        valSpan.textContent = String(val);
+        innerBox.appendChild(valSpan);
+        const idxSpan = document.createElement('span');
+        idxSpan.className = 'element-idx font-mono';
+        idxSpan.textContent = String(idx);
+        elBox.appendChild(innerBox);
+        elBox.appendChild(idxSpan);
         arrayElementsContainer.appendChild(elBox);
       });
     }
 
     // Render Pointer Track
     if (pointerLabelsContainer) {
-      pointerLabelsContainer.innerHTML = '';
+      pointerLabelsContainer.textContent = '';
       s.array.forEach((_, idx) => {
         const col = document.createElement('div');
         col.className = 'pointer-col';
-        const badges: string[] = [];
-        if (idx === s.foundIndex) badges.push('<span class="ptr-pill emerald">Found</span>');
-        if (idx === s.mid && idx !== s.foundIndex) badges.push('<span class="ptr-pill amber">Mid</span>');
-        if (idx === s.low) badges.push('<span class="ptr-pill cyan">Low</span>');
-        if (idx === s.high) badges.push('<span class="ptr-pill purple">High</span>');
-
-        col.innerHTML = badges.join('');
+        const addPill = (color: string, label: string) => {
+          const pill = document.createElement('span');
+          pill.className = `ptr-pill ${color}`;
+          pill.textContent = label;
+          col.appendChild(pill);
+        };
+        if (idx === s.foundIndex) addPill('emerald', 'Found');
+        if (idx === s.mid && idx !== s.foundIndex) addPill('amber', 'Mid');
+        if (idx === s.low) addPill('cyan', 'Low');
+        if (idx === s.high) addPill('purple', 'High');
         pointerLabelsContainer.appendChild(col);
       });
     }

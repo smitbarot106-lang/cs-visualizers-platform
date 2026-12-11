@@ -216,5 +216,12 @@ describe('Number Base Converter Unit Tests', () => {
         expect(res.result).toBeDefined();
       }
     });
+
+    it('rejects excessively long input digits to prevent browser tab freezes', () => {
+      const oversizedBinary = '1'.repeat(2049);
+      const res = convertAllBases(oversizedBinary, 2);
+      expect(res.success).toBe(false);
+      expect(res.errorMessage).toContain('maximum safe length');
+    });
   });
 });

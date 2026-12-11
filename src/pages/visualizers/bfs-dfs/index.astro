@@ -65,11 +65,11 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <p id="preset-desc" class="preset-description">A 5-node connected mesh. Demonstrates basic neighbor exploration.</p>
       </div>
 
-      <div id="validation-error" class="validation-error" role="alert" style="display: none;"></div>
+      <div id="validation-error" class="validation-error" role="alert" hidden></div>
     </section>
 
     <!-- Main Lab Bench Grid -->
-    <main class="lab-bench-grid">
+    <div class="lab-bench-grid">
       <!-- Left Column: Visual Stage & Playback -->
       <div class="primary-col">
         <!-- SVG Visual Stage -->
@@ -222,7 +222,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
           </ul>
         </section>
       </aside>
-    </main>
+    </div>
 
     <!-- Educational Deep-Dive -->
     <article class="educational-section">
@@ -230,7 +230,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <span class="edu-badge">GRAPH THEORY & DATA STRUCTURES</span>
         <h2 class="edu-title">BFS vs. DFS: Contrasting Queue & Stack Exploration</h2>
         <p class="edu-lead">
-          Both algorithms visit every reachable vertex in $O(V + E)$ time, but their underlying memory structures produce drastically different search patterns.
+          Both algorithms visit every reachable vertex in <code>O(V + E)</code> time, but their underlying memory structures produce drastically different search patterns.
         </p>
       </header>
 
@@ -334,12 +334,19 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     }
 
     if (pseudocodeList) {
-      pseudocodeList.innerHTML = '';
+      pseudocodeList.textContent = '';
       meta.pseudocode.forEach((line, idx) => {
         const li = document.createElement('li');
         li.id = `code-line-${idx + 1}`;
         li.className = 'code-line font-mono';
-        li.innerHTML = `<span class="line-num">${idx + 1}</span><span class="line-code">${line}</span>`;
+        const lineNum = document.createElement('span');
+        lineNum.className = 'line-num';
+        lineNum.textContent = String(idx + 1);
+        const lineCode = document.createElement('span');
+        lineCode.className = 'line-code';
+        lineCode.textContent = line;
+        li.appendChild(lineNum);
+        li.appendChild(lineCode);
         pseudocodeList.appendChild(li);
       });
     }
@@ -347,7 +354,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
   function updateStartNodeOptions(graph: GraphData, selected: string) {
     if (!startNodeSelect) return;
-    startNodeSelect.innerHTML = '';
+    startNodeSelect.textContent = '';
     graph.nodes.forEach(node => {
       const opt = document.createElement('option');
       opt.value = node.id;
@@ -388,13 +395,28 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
     // Play/Pause icon
     if (playPauseLabel && playPauseIcon) {
+      playPauseLabel.textContent = state.isPlaying ? 'Pause' : 'Play';
+      playPauseIcon.textContent = '';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', '20');
+      svg.setAttribute('height', '20');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'currentColor');
       if (state.isPlaying) {
-        playPauseLabel.textContent = 'Pause';
-        playPauseIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`;
+        [6, 14].forEach(x => {
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', String(x));
+          rect.setAttribute('y', '4');
+          rect.setAttribute('width', '4');
+          rect.setAttribute('height', '16');
+          svg.appendChild(rect);
+        });
       } else {
-        playPauseLabel.textContent = 'Play';
-        playPauseIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`;
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', '5 3 19 12 5 21 5 3');
+        svg.appendChild(poly);
       }
+      playPauseIcon.appendChild(svg);
     }
 
     // Render SVG Graph
@@ -405,15 +427,27 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     // Render Data Structure Items (Queue or Stack)
     if (dsItemsContainer && dsCountBadge) {
       dsCountBadge.textContent = `${s.queueOrStack.length} items`;
-      dsItemsContainer.innerHTML = '';
+      dsItemsContainer.textContent = '';
       if (s.queueOrStack.length === 0) {
-        dsItemsContainer.innerHTML = '<span class="empty-ds-text font-mono">(empty)</span>';
+        const emptySpan = document.createElement('span');
+        emptySpan.className = 'empty-ds-text font-mono';
+        emptySpan.textContent = '(empty)';
+        dsItemsContainer.appendChild(emptySpan);
       } else {
         s.queueOrStack.forEach((nodeId, idx) => {
           const item = document.createElement('div');
           const isHead = idx === 0;
           item.className = `ds-item font-mono ${isHead ? 'head-item' : ''}`;
-          item.innerHTML = `<span class="ds-item-id">${nodeId}</span>${isHead ? `<span class="ds-pointer">${s.algorithm === 'bfs' ? 'FRONT' : 'TOP'}</span>` : ''}`;
+          const idSpan = document.createElement('span');
+          idSpan.className = 'ds-item-id';
+          idSpan.textContent = nodeId;
+          item.appendChild(idSpan);
+          if (isHead) {
+            const ptrSpan = document.createElement('span');
+            ptrSpan.className = 'ds-pointer';
+            ptrSpan.textContent = s.algorithm === 'bfs' ? 'FRONT' : 'TOP';
+            item.appendChild(ptrSpan);
+          }
           dsItemsContainer.appendChild(item);
         });
       }
@@ -421,9 +455,26 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
     // Traversal Order
     if (traversalOrderList) {
-      traversalOrderList.innerHTML = s.traversalOrder.length > 0
-        ? s.traversalOrder.map(id => `<span class="order-node-pill">${id}</span>`).join('<span class="order-arrow">→</span>')
-        : '<span class="empty-order font-mono">(none yet)</span>';
+      traversalOrderList.textContent = '';
+      if (s.traversalOrder.length > 0) {
+        s.traversalOrder.forEach((id, idx) => {
+          if (idx > 0) {
+            const arrow = document.createElement('span');
+            arrow.className = 'order-arrow';
+            arrow.textContent = '→';
+            traversalOrderList.appendChild(arrow);
+          }
+          const pill = document.createElement('span');
+          pill.className = 'order-node-pill';
+          pill.textContent = id;
+          traversalOrderList.appendChild(pill);
+        });
+      } else {
+        const emptyOrder = document.createElement('span');
+        emptyOrder.className = 'empty-order font-mono';
+        emptyOrder.textContent = '(none yet)';
+        traversalOrderList.appendChild(emptyOrder);
+      }
     }
 
     // Status Banner
@@ -463,6 +514,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
   function renderSvgGraph(s: GraphState) {
     if (!graphSvg) return;
+    const svgNs = 'http://www.w3.org/2000/svg';
     const w = 500;
     const h = 280;
 
@@ -475,7 +527,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       });
     });
 
-    let edgesSvg = '';
+    graphSvg.textContent = '';
+
     s.graph.edges.forEach(e => {
       const p1 = nodeCoords.get(e.from);
       const p2 = nodeCoords.get(e.to);
@@ -486,11 +539,15 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         (s.activeEdge[0] === e.to && s.activeEdge[1] === e.from)
       );
 
-      const edgeClass = isActiveEdge ? 'graph-edge active-edge' : 'graph-edge';
-      edgesSvg += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" class="${edgeClass}" />`;
+      const line = document.createElementNS(svgNs, 'line');
+      line.setAttribute('x1', String(p1.x));
+      line.setAttribute('y1', String(p1.y));
+      line.setAttribute('x2', String(p2.x));
+      line.setAttribute('y2', String(p2.y));
+      line.setAttribute('class', isActiveEdge ? 'graph-edge active-edge' : 'graph-edge');
+      graphSvg.appendChild(line);
     });
 
-    let nodesSvg = '';
     s.graph.nodes.forEach(n => {
       const p = nodeCoords.get(n.id);
       if (!p) return;
@@ -508,16 +565,31 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       else if (inQueueOrStack) nodeClass += ' queued-node';
       else if (isUnreached) nodeClass += ' unreached-node';
 
-      nodesSvg += `
-        <g class="${nodeClass}" transform="translate(${p.x}, ${p.y})">
-          ${isCurrent ? '<circle r="26" class="current-pulse-ring" />' : ''}
-          <circle r="20" class="node-circle" />
-          <text dy="5" text-anchor="middle" class="node-text font-mono">${n.id}</text>
-        </g>
-      `;
-    });
+      const g = document.createElementNS(svgNs, 'g');
+      g.setAttribute('class', nodeClass);
+      g.setAttribute('transform', `translate(${p.x}, ${p.y})`);
 
-    graphSvg.innerHTML = edgesSvg + nodesSvg;
+      if (isCurrent) {
+        const pulse = document.createElementNS(svgNs, 'circle');
+        pulse.setAttribute('r', '26');
+        pulse.setAttribute('class', 'current-pulse-ring');
+        g.appendChild(pulse);
+      }
+
+      const circle = document.createElementNS(svgNs, 'circle');
+      circle.setAttribute('r', '20');
+      circle.setAttribute('class', 'node-circle');
+      g.appendChild(circle);
+
+      const text = document.createElementNS(svgNs, 'text');
+      text.setAttribute('dy', '5');
+      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('class', 'node-text font-mono');
+      text.textContent = n.id;
+      g.appendChild(text);
+
+      graphSvg.appendChild(g);
+    });
   }
 
   // Event Listeners

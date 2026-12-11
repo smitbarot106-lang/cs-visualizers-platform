@@ -54,6 +54,8 @@ export interface MultiBaseResult {
   byteLength: number;
 }
 
+export const MAX_BASE_INPUT_DIGITS = 2048;
+
 const BASE_VALIDATORS: Record<NumberBase, RegExp> = {
   2: /^[01]+$/,
   8: /^[0-7]+$/,
@@ -117,6 +119,15 @@ export function validateBaseInput(input: string, base: NumberBase): BaseValidati
     return {
       isValid: false,
       errorMessage: `No digits provided for ${BASE_NAMES[base]}.`,
+      sanitized: '',
+      isNegative,
+    };
+  }
+
+  if (digits.length > MAX_BASE_INPUT_DIGITS) {
+    return {
+      isValid: false,
+      errorMessage: `Input exceeds maximum safe length of ${MAX_BASE_INPUT_DIGITS} digits for ${BASE_NAMES[base]}.`,
       sanitized: '',
       isNegative,
     };

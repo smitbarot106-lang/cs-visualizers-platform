@@ -62,7 +62,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     </section>
 
     <!-- 4. Interactive Editor Grid -->
-    <main class="editor-grid">
+    <div class="editor-grid">
       <!-- Input Column -->
       <section class="editor-col" aria-label="JSON Input">
         <div class="editor-col-header">
@@ -146,14 +146,14 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
             <strong id="status-title" class="status-title">Status: Ready</strong>
           </div>
           <p id="status-desc" class="status-desc">Enter JSON or select a sample preset above, then click Format or Validate.</p>
-          <div id="status-details" class="status-details" style="display: none;">
+          <div id="status-details" class="status-details" hidden>
             <div id="diagnostic-badge" class="diagnostic-badge"></div>
             <p id="diagnostic-suggestion" class="diagnostic-suggestion"></p>
             <pre id="diagnostic-snippet" class="diagnostic-snippet"></pre>
           </div>
         </div>
       </section>
-    </main>
+    </div>
 
     <!-- 5. Educational Explanation Section -->
     <article class="educational-section">
@@ -287,12 +287,12 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     statusIcon.textContent = type === 'success' ? 'OK' : type === 'error' ? 'ERR' : 'i';
 
     if (diagnostic && statusDetails && diagnosticBadge && diagnosticSuggestion && diagnosticSnippet) {
-      statusDetails.style.display = 'block';
+      statusDetails.hidden = false;
       diagnosticBadge.textContent = `${diagnostic.isExact ? 'Exact Location' : 'Estimated Location'}: Line ${diagnostic.line}, Column ${diagnostic.column}`;
       diagnosticSuggestion.textContent = diagnostic.suggestion;
       diagnosticSnippet.textContent = diagnostic.snippet;
     } else if (statusDetails) {
-      statusDetails.style.display = 'none';
+      statusDetails.hidden = true;
     }
   }
 

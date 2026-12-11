@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cs-visualizers-platform.smitbarot106.workers.dev/sitemap.xml

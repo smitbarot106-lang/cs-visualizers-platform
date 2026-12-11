@@ -95,19 +95,19 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <div class="algo-breakdown-card">
         <h3 class="algo-name">Bubble Sort: Adjacent Comparisons</h3>
         <p class="algo-desc">
-          Bubble Sort iterates through the array, comparing pairs of adjacent elements ($j$ and $j+1$). If an element is greater than its right neighbor, 
-          they are swapped. By the end of pass $i$, the $i$-th largest element has "bubbled" to index $n - 1 - i$.
+          Bubble Sort iterates through the array, comparing pairs of adjacent elements (<code>j</code> and <code>j+1</code>). If an element is greater than its right neighbor, 
+          they are swapped. By the end of pass <code>i</code>, the <code>i</code>-th largest element has "bubbled" to index <code>n - 1 - i</code>.
         </p>
         <p class="algo-tip">
-          <strong>Optimization:</strong> By tracking whether any swaps occurred during a pass, the algorithm can terminate immediately if the array is already sorted, running in $O(n)$ time.
+          <strong>Optimization:</strong> By tracking whether any swaps occurred during a pass, the algorithm can terminate immediately if the array is already sorted, running in <code>O(n)</code> time.
         </p>
       </div>
 
       <div class="algo-breakdown-card">
         <h3 class="algo-name">Selection Sort: Minimum Selection</h3>
         <p class="algo-desc">
-          Selection Sort divides the array into a sorted prefix and an unsorted suffix. In each pass $i$, it scans the entire unsorted suffix $[i \dots n-1]$ 
-          to find the index of the absolute minimum element, and then performs a single swap with index $i$.
+          Selection Sort divides the array into a sorted prefix and an unsorted suffix. In each pass <code>i</code>, it scans the entire unsorted suffix <code>[i &hellip; n-1]</code> 
+          to find the index of the absolute minimum element, and then performs a single swap with index <code>i</code>.
         </p>
         <p class="algo-tip">
           <strong>Trade-off:</strong> It minimizes swaps to exactly <em>n &minus; 1</em>, but always performs <em>n(n &minus; 1) / 2</em> comparisons regardless of initial array ordering.
@@ -117,11 +117,11 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
       <div class="algo-breakdown-card">
         <h3 class="algo-name">Insertion Sort: Online Adaptive Sorting</h3>
         <p class="algo-desc">
-          Insertion Sort builds the sorted array one element at a time. It takes the current element (`key`) and shifts all greater elements in the sorted subarray to the right, 
-          inserting `key` into its correct slot.
+          Insertion Sort builds the sorted array one element at a time. It takes the current element (<code>key</code>) and shifts all greater elements in the sorted subarray to the right, 
+          inserting <code>key</code> into its correct slot.
         </p>
         <p class="algo-tip">
-          <strong>Production relevance:</strong> Because it takes only $O(n)$ comparisons on nearly-sorted data, it is used as the base case in hybrid algorithms like <em>Timsort</em> and <em>Introsort</em>.
+          <strong>Production relevance:</strong> Because it takes only <code>O(n)</code> comparisons on nearly-sorted data, it is used as the base case in hybrid algorithms like <em>Timsort</em> and <em>Introsort</em>.
         </p>
       </div>
     </section>

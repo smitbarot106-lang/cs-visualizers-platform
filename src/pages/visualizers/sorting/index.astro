@@ -79,11 +79,11 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <button type="button" id="apply-btn" class="btn-apply">Apply & Reset</button>
       </div>
 
-      <div id="validation-error" class="validation-error" role="alert" style="display: none;"></div>
+      <div id="validation-error" class="validation-error" role="alert" hidden></div>
     </section>
 
     <!-- Main Lab Bench Grid -->
-    <main class="lab-bench-grid">
+    <div class="lab-bench-grid">
       <!-- Left Column: Visual Stage & Playback -->
       <div class="primary-col">
         <!-- Visualizer Stage -->
@@ -213,7 +213,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
           </ul>
         </section>
       </aside>
-    </main>
+    </div>
 
     <!-- Educational Deep-Dive -->
     <article class="educational-section">
@@ -221,7 +221,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <span class="edu-badge">ALGORITHM THEORY & TRADE-OFFS</span>
         <h2 class="edu-title">Comparing Elementary Sorting Algorithms</h2>
         <p class="edu-lead">
-          While modern production libraries use $O(n \log n)$ algorithms (such as Timsort or Quickselect), 
+          While modern production libraries use <code>O(n log n)</code> algorithms (such as Timsort or Quicksort), 
           Bubble, Selection, and Insertion Sort provide foundational insight into comparisons, inversions, and stability.
         </p>
       </header>
@@ -239,8 +239,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         <div class="edu-card">
           <h3 class="edu-card-title">2. Why Insertion Sort Excels on Nearly Sorted Data</h3>
           <p class="edu-text">
-            When an array is already sorted or nearly sorted, Insertion Sort's inner while-loop terminates in $O(1)$ comparisons per pass, 
-            yielding an overall linear time complexity of $O(n)$. This makes it ideal for small arrays ($n \le 16$) in hybrid algorithms.
+            When an array is already sorted or nearly sorted, Insertion Sort's inner while-loop terminates in <code>O(1)</code> comparisons per pass, 
+            yielding an overall linear time complexity of <code>O(n)</code>. This makes it ideal for small arrays (<code>n &le; 16</code>) in hybrid algorithms.
           </p>
         </div>
       </div>
@@ -317,7 +317,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
   function clearError() {
     if (validationError) {
-      validationError.style.display = 'none';
+      validationError.hidden = true;
       validationError.textContent = '';
     }
   }
@@ -325,7 +325,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
   function showError(msg: string) {
     if (validationError) {
       validationError.textContent = msg;
-      validationError.style.display = 'block';
+      validationError.hidden = false;
     }
   }
 
@@ -339,12 +339,19 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     if (metricSwapsLabel) metricSwapsLabel.textContent = algo === 'insertion' ? 'Shifts' : 'Swaps';
 
     if (pseudocodeList) {
-      pseudocodeList.innerHTML = '';
+      pseudocodeList.textContent = '';
       meta.pseudocode.forEach((line, idx) => {
         const li = document.createElement('li');
         li.id = `code-line-${idx + 1}`;
         li.className = 'code-line font-mono';
-        li.innerHTML = `<span class="line-num">${idx + 1}</span><span class="line-code">${line}</span>`;
+        const lineNum = document.createElement('span');
+        lineNum.className = 'line-num';
+        lineNum.textContent = String(idx + 1);
+        const lineCode = document.createElement('span');
+        lineCode.className = 'line-code';
+        lineCode.textContent = line;
+        li.appendChild(lineNum);
+        li.appendChild(lineCode);
         pseudocodeList.appendChild(li);
       });
     }
@@ -382,18 +389,33 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 
     // Play/Pause icon
     if (playPauseLabel && playPauseIcon) {
+      playPauseLabel.textContent = state.isPlaying ? 'Pause' : 'Play';
+      playPauseIcon.textContent = '';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('width', '20');
+      svg.setAttribute('height', '20');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('fill', 'currentColor');
       if (state.isPlaying) {
-        playPauseLabel.textContent = 'Pause';
-        playPauseIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`;
+        [6, 14].forEach(x => {
+          const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('x', String(x));
+          rect.setAttribute('y', '4');
+          rect.setAttribute('width', '4');
+          rect.setAttribute('height', '16');
+          svg.appendChild(rect);
+        });
       } else {
-        playPauseLabel.textContent = 'Play';
-        playPauseIcon.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`;
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        poly.setAttribute('points', '5 3 19 12 5 21 5 3');
+        svg.appendChild(poly);
       }
+      playPauseIcon.appendChild(svg);
     }
 
     // Render Bars
     if (barsContainer) {
-      barsContainer.innerHTML = '';
+      barsContainer.textContent = '';
       const maxVal = Math.max(...s.array, 1);
       const minVal = Math.min(...s.array, 0);
       const range = maxVal - minVal || 1;
@@ -417,13 +439,27 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         const normalized = (val - minVal) / range;
         const barHeight = Math.max(28, Math.round(normalized * 142) + 28);
 
-        barWrapper.innerHTML = `
-          <div class="bar-tag font-mono">${isKeyOrMin ? (s.algorithm === 'insertion' ? 'Key' : 'Min') : ''}</div>
-          <div class="visual-bar ${statusClass}" style="height: ${barHeight}px;" title="Index ${idx}: value ${val}">
-            <span class="bar-val font-mono">${val}</span>
-          </div>
-          <span class="bar-idx font-mono">${idx}</span>
-        `;
+        const barTag = document.createElement('div');
+        barTag.className = 'bar-tag font-mono';
+        barTag.textContent = isKeyOrMin ? (s.algorithm === 'insertion' ? 'Key' : 'Min') : '';
+
+        const visualBar = document.createElement('div');
+        visualBar.className = `visual-bar ${statusClass}`;
+        visualBar.style.height = `${barHeight}px`;
+        visualBar.title = `Index ${idx}: value ${val}`;
+
+        const barVal = document.createElement('span');
+        barVal.className = 'bar-val font-mono';
+        barVal.textContent = String(val);
+        visualBar.appendChild(barVal);
+
+        const barIdx = document.createElement('span');
+        barIdx.className = 'bar-idx font-mono';
+        barIdx.textContent = String(idx);
+
+        barWrapper.appendChild(barTag);
+        barWrapper.appendChild(visualBar);
+        barWrapper.appendChild(barIdx);
         barsContainer.appendChild(barWrapper);
       });
     }
