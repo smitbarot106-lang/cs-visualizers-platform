@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { shouldRedirectToHttps, SECURITY_HEADERS } from '../src/security-headers';
 import worker from '../src/worker';
+import vercelConfig from '../vercel.json';
 
 describe('Worker Transport & Security Headers', () => {
   it('redirects plaintext HTTP production requests to HTTPS with 301', async () => {
@@ -72,5 +73,14 @@ describe('Worker Transport & Security Headers', () => {
       },
     });
     expect(htmlRes.headers.get('Cache-Control')).toBe('public, max-age=0, must-revalidate');
+  });
+
+  it('keeps vercel.json security headers aligned with Worker SECURITY_HEADERS', () => {
+    const rootRule = vercelConfig.headers.find((h) => h.source === '/(.*)');
+    expect(rootRule).toBeDefined();
+    const headerMap = Object.fromEntries((rootRule?.headers ?? []).map((x) => [x.key, x.value]));
+    for (const [k, v] of Object.entries(SECURITY_HEADERS)) {
+      expect(headerMap[k]).toBe(v);
+    }
   });
 });

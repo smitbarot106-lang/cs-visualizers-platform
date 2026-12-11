@@ -61,7 +61,9 @@ export function securityAndSeoIntegration() {
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
   Content-Security-Policy: ${csp}
 `;
-        fs.writeFileSync(path.join(distDir, '_headers'), headersContent);
+        if (!process.env.VERCEL) {
+          fs.writeFileSync(path.join(distDir, '_headers'), headersContent);
+        }
 
         const generatedTsPath = path.resolve(process.cwd(), 'src/generated/csp.ts');
         fs.mkdirSync(path.dirname(generatedTsPath), { recursive: true });
