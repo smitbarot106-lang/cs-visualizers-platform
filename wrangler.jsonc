@@ -3,6 +3,7 @@
   "name": "cs-visualizers-platform",
   "main": "src/worker.ts",
   "compatibility_date": "2026-11-17",
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

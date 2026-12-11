@@ -45,4 +45,32 @@ describe('Worker Transport & Security Headers', () => {
     expect(csp).not.toContain("'unsafe-eval'");
     expect(csp).toContain('https://static.cloudflareinsights.com');
   });
+
+  it('sets immutable cache-control for hashed /_astro/ assets while keeping HTML revalidation', async () => {
+    const hashedReq = new Request('https://cs-visualizers-platform.smitbarot106.workers.dev/_astro/app.1234abcd.js');
+    const hashedRes = await worker.fetch(hashedReq, {
+      ASSETS: {
+        fetch: async () =>
+          new Response('console.log(1)', {
+            status: 200,
+            headers: { 'Content-Type': 'application/javascript', 'Cache-Control': 'public, max-age=0, must-revalidate' },
+          }),
+      },
+    });
+    expect(hashedRes.status).toBe(200);
+    expect(hashedRes.headers.get('Cache-Control')).toBe('public, max-age=31536000, immutable');
+    expect(hashedRes.headers.get('X-Frame-Options')).toBe('DENY');
+
+    const htmlReq = new Request('https://cs-visualizers-platform.smitbarot106.workers.dev/');
+    const htmlRes = await worker.fetch(htmlReq, {
+      ASSETS: {
+        fetch: async () =>
+          new Response('<html>ok</html>', {
+            status: 200,
+            headers: { 'Content-Type': 'text/html', 'Cache-Control': 'public, max-age=0, must-revalidate' },
+          }),
+      },
+    });
+    expect(htmlRes.headers.get('Cache-Control')).toBe('public, max-age=0, must-revalidate');
+  });
 });
